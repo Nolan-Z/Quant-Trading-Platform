@@ -130,9 +130,6 @@ SECRET_KEY=your-secret-key
 | `/api/v1/portfolio` | Portfolio positions, P&L |
 | `/ws` | WebSocket live price feed |
 
-### License
-
-MIT
 
 ---
 
@@ -262,6 +259,3 @@ SECRET_KEY=your-secret-key
 | `/api/v1/portfolio` | 持仓管理、盈亏统计 |
 | `/ws` | WebSocket 实时行情推送 |
 
-### 开源协议
-
-MIT
