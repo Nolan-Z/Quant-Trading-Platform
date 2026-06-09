@@ -1,0 +1,46 @@
+version: "3.9"
+
+services:
+  # PostgreSQL - Transactional data (trades, strategies, evaluations)
+  postgres:
+    image: postgres:16-alpine
+    container_name: quant-postgres
+    environment:
+      POSTGRES_USER: quant
+      POSTGRES_PASSWORD: quant123
+      POSTGRES_DB: quant_trading
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quant"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # QuestDB - Time-series data (klines, ticks)
+  questdb:
+    image: questdb/questdb:8.1.0
+    container_name: quant-questdb
+    ports:
+      - "9000:9000"   # HTTP API
+      - "9009:9009"   # InfluxDB Line Protocol (ILP) ingestion
+      - "8812:8812"   # PostgreSQL wire protocol
+    volumes:
+      - questdb_data:/var/lib/questdb
+
+  # Redis - Cache, real-time data, event streams
+  redis:
+    image: redis:7-alpine
+    container_name: quant-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+
+volumes:
+  pg_data:
+  questdb_data:
+  redis_data:
